@@ -42,7 +42,7 @@ goliday/
 │       ├── goliday.proto           # gRPC 接口定义（package goliday.v1，供调用方引用）
 │       ├── goliday.pb.go           # 生成代码（入库，调用方无需 protoc）
 │       └── goliday_grpc.pb.go      # 生成代码（入库）
-├── configs/                        # 生产年度配置 <year>.toml（2025.toml、2026.toml）
+├── configs/                        # 生产年度配置 <year>.toml（2025.toml、2026.toml、2027.toml）
 ├── testdata/                       # 测试数据
 │   ├── 2025.toml                   # 官方方案
 │   ├── 2026.toml                   # 假设示例方案（非官方，供测试引用）

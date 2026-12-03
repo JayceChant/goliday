@@ -10,6 +10,13 @@
 - [x] 本地复现 v2.13 失败、验证 v2.15.0 零告警；workflow YAML 解析通过
 - [x] 执行提交（ci: 升级 golangci-lint 至 v2.15.0 修复 lint 作业）
 
+## 年度配置：2027 年节假日安排（本批次）
+
+- [x] 按官方公告整理 `configs/2027.toml`（稀疏表：七节日 + off/work 调整，含调休与补班）
+- [x] 同步 README 双语与 docs/ARCHITECTURE.md 的内置年份说明（2025/2026/2027）
+- [x] `goliday-tool validate configs/2027.toml` 通过；提交门禁 build/vet/test/gofmt 全绿、覆盖率达标
+- [x] 执行提交（feat: 增加 2027 年节假日配置）
+
 ## 已完成批次（最近 3 个；更早批次见 git 历史与 `CHANGELOG.md`）
 
 ### govulncheck 热修复：golang.org/x/net 升级至 v0.62.0

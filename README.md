@@ -62,7 +62,7 @@ Server flags:
 | `-config-dir` | `./configs` | Year-config directory |
 | `-v` | — | Print version and exit |
 
-> `configs/` ships 2025 (the real official plan) and 2026 (a hypothetical sample, for testing only). For production use, generate the target year's config from official announcements following the [annual config update process](#annual-config-update), place it in the config directory and restart the service.
+> `configs/` ships 2025 (the real official plan), 2026 (a hypothetical sample, for testing only) and 2027 (official plan). For production use, generate the target year's config from official announcements following the [annual config update process](#annual-config-update), place it in the config directory and restart the service.
 >
 > The service serves plain HTTP/gRPC with no built-in TLS or authentication — never expose it directly to the public internet; put it behind a reverse proxy or gateway in production.
 
@@ -104,7 +104,7 @@ docker build -t goliday .
 docker run -p 8080:8080 -v $PWD/configs:/data:ro goliday -config-dir /data
 
 curl "http://localhost:8080/healthz"
-# {"status":"ok","version":"0.1.1","years":[2025,2026],"loaded_at":"2026-11-20T02:15:04Z"}
+# {"status":"ok","version":"0.1.1","years":[2025,2026,2027],"loaded_at":"2026-11-20T02:15:04Z"}
 ```
 
 The image defaults to `TZ=Asia/Shanghai` (UTC+8, matching the Chinese holiday data it serves), which affects log timestamps and other local-time display; override at startup with `-e TZ=<IANA name>` (the image ships tzdata, so any IANA zone works, e.g. `-e TZ=UTC`). Query semantics are timezone-independent: dates are `YYYY-MM-DD` wall-clock values determined by the client, and `/healthz`'s `loaded_at` is always RFC3339 UTC.

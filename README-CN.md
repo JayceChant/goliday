@@ -62,7 +62,7 @@ resp, _ := client.GetDay(ctx, &golidayv1.GetDayRequest{Date: "2026-02-17", Detai
 | `-config-dir` | `./configs` | 年份配置目录 |
 | `-v` | — | 打印版本信息后退出 |
 
-> `configs/` 内置 2025（官方真实方案）与 2026（假设示例方案，仅供测试）。正式使用请按[年度配置更新流程](#年度配置更新)以官方公告生成目标年份配置，放入配置目录后重启服务。
+> `configs/` 内置 2025（官方真实方案）、2026（假设示例方案，仅供测试）与 2027（官方方案）。正式使用请按[年度配置更新流程](#年度配置更新)以官方公告生成目标年份配置，放入配置目录后重启服务。
 >
 > 服务为明文 HTTP/gRPC，无内置 TLS 与鉴权，请勿直接暴露公网；生产部署请置于反向代理或网关之后。
 
@@ -104,7 +104,7 @@ docker build -t goliday .
 docker run -p 8080:8080 -v $PWD/configs:/data:ro goliday -config-dir /data
 
 curl "http://localhost:8080/healthz"
-# {"status":"ok","version":"0.1.1","years":[2025,2026],"loaded_at":"2026-11-20T02:15:04Z"}
+# {"status":"ok","version":"0.1.1","years":[2025,2026,2027],"loaded_at":"2026-11-20T02:15:04Z"}
 ```
 
 镜像默认时区为东八区（`TZ=Asia/Shanghai`，与服务管理的中国节假日一致），影响日志时间戳等本地时间展示；启动时可经 `-e TZ=<IANA 时区名>` 覆盖（镜像内置 tzdata，任意 IANA 时区可用，如 `-e TZ=UTC`）。查询语义与进程时区无关：日期均为 `YYYY-MM-DD` 壁钟语义，由客户端字符串直接决定；`/healthz` 的 `loaded_at` 恒为 RFC3339 UTC。
